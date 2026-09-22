@@ -7,16 +7,13 @@ Where this fork stands and what to do next. Rewritten, not appended: the running
 
 ## RESUME HERE (2026-09-22)
 
-**The fork's `main` is ready locally and waiting on the owner to push it.** It is `upstream/main`
-plus four fork-only commits: the worker log, handoff and agent guide, two handoff updates, and the
-derive pipeline in `tools/upstream/`. The fork is public, so pushing it is the owner's keystroke.
-`origin/main` is still at `214cff5` ("05 support"), from before any of this fork's work, so the
-push also brings the fork's own `main` up to date with upstream. The fleet push guard, asked
-offline, allows it; `main` needs no device prefix. From the owner's own terminal:
-
-```
-git -C /mnt/c/GitHub/maddendeluxe-textures-downloader-v2-linux push origin main
-```
+**The fork's `main` is published and green.** The owner pushed it on 2026-09-22: `origin/main`
+went from `214cff5` ("05 support") to `ded46b8`, which is `upstream/main` plus the four fork-only
+commits (worker log, handoff, agent guide, the derive pipeline in `tools/upstream/`). The push
+started the fork's own CI, run `35693939779`: all thirteen jobs passed, including the
+executable-bit check over the new `tools/upstream/derive-pr.py`. This file and the log's entry
+for that check are one commit ahead of `origin/main`; the next push carries them. They are not
+worth a push of their own.
 
 **PR #6 is open upstream, all thirteen checks green, waiting on the mod author:**
 https://github.com/maddendeluxe/maddendeluxe-textures-downloader-v2/pull/6, head `7548a80`, one
@@ -77,6 +74,5 @@ pull request for the mod author by hand from this `main`: it carries the fork-on
 
 ## Still owed
 
-- The owner pushes the fork's `main` (command above).
 - The mod author merges PR #6; then `git merge upstream/main` on `main`.
 - Optional: identify what the rig's `~/madden-linux-test/pr4.AppImage` was built from.
