@@ -53,7 +53,7 @@ author by hand from this `main`.** Keep `main` current with `git merge upstream/
    does and why, never how this fork works.
 3. Commit the ledger row and the staged files it leaves under `tools/upstream/` on the fork,
    with a worker-log entry, and write the owner's publish command into `handoff.md`. The
-   command is the fleet publish hand-off from `fleet-toolkit/tools/` in branch mode, with the
+   command is the owner's fleet publish hand-off tool (see the owner's agent rules) in branch mode, with the
    arguments `prepare` prints. It may only be written in `handoff.md` or `worker_log.md`; the
    publish guard refuses it anywhere else. Run that command's `--dry-run` before calling it
    ready.
