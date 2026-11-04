@@ -1,7 +1,7 @@
 # Working in this repo
 
 This is Patrick's Linux fork of the Madden Deluxe texture downloader. The mod author's repo is
-`upstream`; this fork is `origin`. Fleet-wide rules live in `~/.claude/CLAUDE.md` and apply here.
+`upstream`; this fork is `origin`. The owner's agent rules apply here too.
 
 ## The worker log and the handoff
 
@@ -19,7 +19,7 @@ This is Patrick's Linux fork of the Madden Deluxe texture downloader. The mod au
 
 ## Building and testing
 
-* Linux bundles are built on the NAS in a container, never by dispatching CI:
+* Linux bundles are built in a container on the owner's build host, never by dispatching CI:
   `tools/linux-build/build.sh --game <id>`. See `handoff.md` for the host and paths.
 * `tools/linux-build/check-appimage-opener.py` needs a runner whose glibc matches the jammy build
   image. It will not run on the WSL dev box; use the container or CI.
@@ -35,7 +35,7 @@ author by hand from this `main`.** Keep `main` current with `git merge upstream/
 
 ## Proposing work upstream
 
-1. Do the work on a topic branch off `main`, named `dm4800/<topic>`: the fleet push guard refuses
+1. Do the work on a topic branch off `main`, named `<device>/<topic>`: the owner's push guard refuses
    any branch pushed from this machine without that prefix.
 2. Derive the pull request. Rehearse first; it keeps nothing:
 
@@ -44,7 +44,7 @@ author by hand from this `main`.** Keep `main` current with `git merge upstream/
      --title "<title>" --message-file <commit message> --body-file <PR body> --rehearse
    ```
 
-   Then the same without `--rehearse`. It builds `dm4800/up-<slug>`: one commit on
+   Then the same without `--rehearse`. It builds `<device>/up-<slug>`: one commit on
    `upstream/main` carrying exactly your change minus every fork-only path. It refuses a head
    that does not contain `upstream/main`, a path outside `--paths`, an empty change, a reused
    slug, a derived tree that fails the repo's own checks, and a tripwire hit (attribution, LAN
