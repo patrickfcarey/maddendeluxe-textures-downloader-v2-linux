@@ -5,29 +5,35 @@ Where this fork stands and what to do next. Rewritten, not appended: the running
 
 ---
 
-## RESUME HERE (2026-09-22)
+## RESUME HERE (2026-11-28)
 
-**The fork's `main` is ready locally and waiting on the owner to push it.** It is `upstream/main`
-plus four fork-only commits: the worker log, handoff and agent guide, two handoff updates, and the
-derive pipeline in `tools/upstream/`. The fork is public, so pushing it is the owner's keystroke.
-`origin/main` is still at `214cff5` ("05 support"), from before any of this fork's work, so the
-push also brings the fork's own `main` up to date with upstream. The fleet push guard, asked
-offline, allows it; `main` needs no device prefix. From the owner's own terminal:
+**Branch `dm4800/dumps-sync/keep-emulator-folders-20261128`: the sync no longer deletes files the
+texture pack never put there.** Fix commit `82b2642`, then `319c9e0` merges `upstream/main` (PR #6,
+merged upstream on 2026-09-23 as `5dc2736`) so the derive can run. Before the fix a full sync and
+the verification scan deleted the emulator's `dumps/` and a player's own `replacements/<folder>/`,
+the after-sync cleanup removed hidden files inside `user-customs`, and the quick count counted
+those files and kept asking for the full sync. Now a sync removes a file only when it sits in a
+folder the pack has or the pack shipped it at the last synced version. RED/GREEN evidence is in the
+`worker_log.md` entry of the same date.
 
-```
-git -C /mnt/c/GitHub/maddendeluxe-textures-downloader-v2-linux push origin main
-```
+**Waiting on the owner:**
 
-**PR #6 is open upstream, all thirteen checks green, waiting on the mod author:**
-https://github.com/maddendeluxe/maddendeluxe-textures-downloader-v2/pull/6, head `7548a80`, one
-commit, the CI tests that would have caught the SteamOS link bug. It predates the pipeline, so it
-has no ledger row. When it merges, run `git merge upstream/main` on `main`.
+1. The upstream pull request. `derive-pr.py prepare --rehearse` is GREEN (it would build
+   `dm4800/up-sync-keep-unowned-files` at `c785e49`, 3 files: `README.md`,
+   `frontend/components/SyncTab.tsx`, `src-tauri/src/commands/sync.rs`). The real `prepare` (no
+   `--rehearse`) was refused by the agent's permission check on 2026-11-28 and was NOT run, so
+   there is no ledger row and no publish command yet. Next: run the same `prepare` without
+   `--rehearse` from the worktree, with the slug `sync-keep-unowned-files`, the three paths above,
+   the title "Sync: only remove files the texture pack put there", and the message and body the
+   lane staged (copy them out of the lane's scratch, or rewrite them from the fix commit's message);
+   then write the publish command it prints here and run its `--dry-run`.
+2. Merging the branch into the fork's `main`.
 
-**The next change for upstream goes through the pipeline.** `AGENTS.md`, "Proposing work
-upstream", is the whole procedure; `tools/upstream/derive-pr.py --self-test` proves it. Never cut a
-pull request for the mod author by hand from this `main`: it carries the fork-only files.
+**Not done:** no build was run on a real install, and no player's texture folder was synced; the
+evidence is the unit tests. The frontend was not type-checked (one added argument). The fetch of
+the last synced version's file list is network code and has no test.
 
-**Nothing else is in flight.**
+**PR #6** was merged upstream; the fork's `main` still needs `git merge upstream/main`.
 
 ## State (OBSERVED 2026-09-20)
 
