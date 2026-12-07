@@ -110,3 +110,12 @@ carry no **Starting** line because none was written at the time.*
 - **Checked:** after `git fetch origin`, `origin/main` = local `main` = `ded46b8`; the published tree carries all four fork-only files and `tools/upstream/`. The push started the fork's CI, run `35693939779`: success, all thirteen jobs, including `validate`'s executable-bit step over `tools/upstream/derive-pr.py`. PR #6 upstream: still OPEN.
 - **Found:** nothing wrong. Every log or handoff update on this public fork's `main` makes a new unpushed commit; batching them into the next real push is the sensible rhythm, rather than asking the owner for a push per log line.
 - **Next / needs:** the mod author merges PR #6.
+
+## 2026-12-07 — dm4800/linux-build/appimage-mode-20261207 — AppImage repack fails on AppRun.wrapped mode 0770
+- **Starting:** reproduce on main (fa7fe37) on pbox-01 with tools/linux-build/build.sh --game madden09 --bundles appimage, find the mode source, fix in strip-bundled-wayland.sh, prove GREEN. Nothing pushed to origin.
+
+## 2026-12-07 — dm4800/linux-build/appimage-mode-20261207 — AppImage repack fixed (chmod -R a+rX before repack)
+- **Did:** added `chmod -R a+rX` on the extracted AppDir right before the appimagetool repack in tools/linux-build/strip-bundled-wayland.sh.
+- **Checked:** RED on main fa7fe37, pbox-01 job 20261207-050924-1919-dl-appimage-red: rc=123, appimagetool "Fix: chmod a+r,a+x .../AppRun.wrapped". GREEN with the fix, job 20261207-060427-1959-dl-appimage-green2: rc=0, AppImage sha256 0fd1e10e2008a75fb1bbbd6834816921b7860a5cc9e55403c9331ff93d0b6941, extracted AppRun 0755, AppRun.wrapped 0775. Run with no display it printed its session banner (app 2.0.6, game madden09).
+- **Found:** AppRun.wrapped is already 0770 in Tauri's own AppDir (src-tauri/target/release/bundle/appimage/*.AppDir) before any extraction, so the mode comes from Tauri's bundler, not strip or cp. A first green job (16 GB declared) sat queued ~55 min on the memory floor; resubmitted at 8 GB.
+- **Next:** owner merge. Not done: deb/rpm bundles, other games, check-appimage-opener.py.
